@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="БУ Луганск">
+    <title>БУ Луганск — Купить и Продать</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --bg: #0a0a0f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        a { text-decoration: none; outline: none; color: inherit; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.97);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 2.1rem);
+            font-weight: 700;
+        }
+        .logo span { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-weight: 500;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero */
+        .hero {
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+        }
+
+        #particles { 
+            position: absolute; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            z-index: 1; 
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3.2rem, 8.5vw, 5.4rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -3px;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 4.5vw, 1.55rem);
+            color: #c0c0e0;
+            max-width: 580px;
+            margin: 24px auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .btn {
+            width: 100%;
+            max-width: 340px;
+            padding: 18px 32px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            touch-action: manipulation;
+        }
+
+        .btn:hover, .btn:active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        /* Categories */
+        .categories {
+            padding: 120px 20px 80px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2.3rem, 6vw, 2.9rem);
+            font-weight: 700;
+            margin-bottom: 70px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: #111118;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-18px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px -15px rgba(99, 102, 241, 0.3);
+        }
+
+        .card-icon {
+            height: 170px;
+            background: #1a1a24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5.5rem;
+            transition: all 0.5s ease;
+        }
+
+        .card:hover .card-icon {
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            transform: scale(1.1) rotate(8deg);
+        }
+
+        .card-body { padding: 28px; }
+
+        .everything .card {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            border: none;
+        }
+
+        .everything .card-icon { background: rgba(255,255,255,0.2); }
+
+        /* Advertising */
+        .ads {
+            background: linear-gradient(135deg, #1a1a2e, #111118);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.88);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #16161f;
+            max-width: 620px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 35px;
+            position: relative;
+            border: 1px solid var(--primary);
+        }
+
+        .close {
+            position: absolute;
+            top: 18px;
+            right: 25px;
+            font-size: 2.2rem;
+            cursor: pointer;
+            color: #888;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: #555;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <div class="logo">БУ<span>.</span> Луганск</div>
+            <div class="nav-links">
+                <a href="#home">Главная</a>
+                <a href="#categories">Категории</a>
+                <a href="https://t.me/BY_LNR" target="_blank">Общий чат</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <canvas id="particles"></canvas>
+        <div class="hero-content">
+            <h1>БУ Луганск</h1>
+            <p>Быстрый и удобный способ купить и продать б/у вещи в городе</p>
+            
+            <div class="hero-buttons">
+                <a href="https://t.me/BY_LNR" target="_blank">
+                    <button class="btn">
+                        <i class="fab fa-telegram-plane"></i> Открыть общий чат
+                    </button>
+                </a>
+                
+                <button onclick="scrollToChats()" class="btn">
+                    <i class="fas fa-arrow-down"></i> Посмотреть все чаты
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="categories">
+        <h2 class="section-title">Категории</h2>
+        
+        <div class="grid">
+            <a href="https://t.me/BY_LNR" target="_blank" class="card everything">
+                <div class="card-icon">🌐</div>
+                <div class="card-body">
+                    <h3>Всё в одном</h3>
+                    <p>Главный чат. Все объявления в одном месте.</p>
+                    <button class="btn">Перейти в главный чат</button>
+                </div>
+            </a>
+
+            <a href="https://t.me/+We0LIP1bvY01NDMx" target="_blank" class="card">
+                <div class="card-icon">🚗</div>
+                <div class="card-body">
+                    <h3>Транспорт</h3>
+                    <p>Автомобили, мото, запчасти и транспорт.</p>
+                    <button class="btn">Перейти</button>
+                </div>
+            </a>
+
+            <a href="https://t.me/+j9M-3slJtwRlMzhh" target="_blank" class="card">
+                <div class="card-icon">📱</div>
+                <div class="card-body">
+                    <h3>Электроника</h3>
+                    <p>Гаджеты, техника и электроника.</p>
+                    <button class="btn">Перейти</button>
+                </div>
+            </a>
+
+            <a href="https://t.me/+LfYp4MEAjc42MWVh" target="_blank" class="card">
+                <div class="card-icon">💨</div>
+                <div class="card-body">
+                    <h3>Вейпы и Поды</h3>
+                    <p>Под-системы, вейпы, жидкости, расходники.</p>
+                    <button class="btn">Перейти</button>
+                </div>
+            </a>
+
+            <a href="https://t.me/+kmqqfan_YnNjN2Rh" target="_blank" class="card">
+                <div class="card-icon">💻</div>
+                <div class="card-body">
+                    <h3>ПК и Телефоны</h3>
+                    <p>Компьютеры, ноутбуки, телефоны.</p>
+                    <button class="btn">Перейти</button>
+                </div>
+            </a>
+
+            <a href="https://t.me/+DN3I_qEevmszM2Ux" target="_blank" class="card">
+                <div class="card-icon">🏠</div>
+                <div class="card-body">
+                    <h3>Недвижимость</h3>
+                    <p>Квартиры, дома, аренда.</p>
+                    <button class="btn">Перейти</button>
+                </div>
+            </a>
+
+            <a href="https://t.me/+6HdK6RYWfXI3NmQx" target="_blank" class="card">
+                <div class="card-icon">👕</div>
+                <div class="card-body">
+                    <h3>Одежда и Обувь</h3>
+                    <p>Одежда, обувь, аксессуары.</p>
+                    <button class="btn">Перейти</button>
+                </div>
+            </a>
+
+            <a href="https://t.me/+kCr81Mk3He05Zjgx" target="_blank" class="card">
+                <div class="card-icon">🛋️</div>
+                <div class="card-body">
+                    <h3>Дом и Сад</h3>
+                    <p>Мебель, товары для дома и дачи.</p>
+                    <button class="btn">Перейти</button>
+                </div>
+            </a>
+
+            <a href="https://t.me/+C2ROpIQUnuwyZGZh" target="_blank" class="card">
+                <div class="card-icon">🔧</div>
+                <div class="card-body">
+                    <h3>Услуги</h3>
+                    <p>Ремонт, доставка и другие услуги.</p>
+                    <button class="btn">Перейти</button>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Advertising Block -->
+    <section class="ads">
+        <div class="ads-content">
+            <h2>Хотите больше клиентов?</h2>
+            <p>Разместите рекламу в наших чатах и на сайте</p>
+            <button class="btn" onclick="openModal()" style="background:var(--primary); color:#000; border:none; max-width:340px;">
+                <i class="fas fa-bullhorn"></i> Узнать условия рекламы
+            </button>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="adModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">×</span>
+            <h2>Условия рекламы</h2>
+            
+            <div style="display: grid; gap: 20px; font-size: 1.1rem; line-height: 1.6; margin-top: 20px;">
+                <div>
+                    <strong>📌 Закреплённое сообщение в главном чате</strong><br>
+                    1 день — 800 ₽<br>
+                    3 дня — 2 000 ₽<br>
+                    7 дней — 3 500 ₽
+                </div>
+                <div>
+                    <strong>🔥 Обычная публикация</strong><br>
+                    1 пост — 300 ₽<br>
+                    5 постов — 1 300 ₽<br>
+                    10 постов — 2 200 ₽
+                </div>
+                <div>
+                    <strong>🌐 Реклама на сайте</strong><br>
+                    Баннер (1 неделя) — 2 500 ₽<br>
+                    Баннер (1 месяц) — 6 000 ₽
+                </div>
+            </div>
+
+            <p style="margin-top: 30px; text-align: center; color: #aaa;">
+                Оплата: Сбер, Тинькофф, USDT<br>
+                Предоплата 100% • Возможны индивидуальные условия
+            </p>
+
+            <a href="https://t.me/BY_LNR_Manager" target="_blank" style="display: block; margin-top: 30px;">
+                <button class="btn" style="width: 100%; padding: 18px; font-size: 1.2rem;">
+                    Написать для размещения рекламы
+                </button>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>БУ Луганск © 2026 • Только проверенные чаты</p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let particleCount = window.innerWidth < 768 ? 55 : 120;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.3 + 0.8;
+                this.speedX = Math.random() * 0.6 - 0.3;
+                this.speedY = Math.random() * 0.6 - 0.3;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(99, 102, 241, 0.7)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let p of particles) {
+                p.update();
+                p.draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, i) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    }
+                });
+            }, { threshold: 0.2 });
+            cards.forEach(card => observer.observe(card));
+        }
+
+        function scrollToChats() {
+            document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openModal() {
+            document.getElementById('adModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('adModal').style.display = 'none';
+        }
+
+        window.onclick = function(e) {
+            const modal = document.getElementById('adModal');
+            if (e.target === modal) closeModal();
+        };
+
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            initParticles();
+            animateParticles();
+            animateOnScroll();
+        });
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+    </script>
+</body>
+</html>
